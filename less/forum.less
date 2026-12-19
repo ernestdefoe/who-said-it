@@ -85,7 +85,7 @@
   }
 }
 .WsiSection-date {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-weight: normal;
   font-size: 13px;
   color: var(--muted-color);
@@ -149,7 +149,7 @@ html:not(#x-wsi) .WsiCard {
 }
 .WsiCard-mark {
   position: absolute;
-  right: 8px;
+  inset-inline-end: 8px;
   top: -6px;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 84px;
@@ -168,7 +168,7 @@ html:not(#x-wsi) .WsiCard {
   font-size: 14px;
 }
 .WsiCard-streak {
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 1px 7px;
   border-radius: 999px;
   background: rgba(249, 115, 22, 0.14);
@@ -208,6 +208,14 @@ html:not(#x-wsi) .WsiCard {
 }
 .WsiCard:hover .WsiCard-action .icon {
   transform: translateX(3px);
+}
+
+// Right to left the arrow points and nudges the other way.
+:dir(rtl) .WsiCard .WsiCard-action .icon {
+  transform: scaleX(-1);
+}
+:dir(rtl) .WsiCard:hover .WsiCard-action .icon {
+  transform: scaleX(-1) translateX(3px);
 }
 
 // Phones: the sidebar becomes a dropdown; the card sits above the list.
@@ -357,7 +365,7 @@ html:not(#x-wsi) .WsiCard {
   margin: 0 auto 22px;
   padding: 0;
   list-style: none;
-  text-align: left;
+  text-align: start;
 
   li {
     display: flex;
@@ -428,6 +436,9 @@ html:not(#x-wsi) .WsiCard {
   border-radius: inherit;
   background: var(--primary-color);
   transform-origin: left center;
+  &:dir(rtl) {
+    transform-origin: right center;
+  }
   animation-name: wsi-drain;
   animation-timing-function: linear;
   animation-fill-mode: forwards;
@@ -451,7 +462,8 @@ html:not(#x-wsi) .WsiCard {
 .WsiQuote {
   position: relative;
   margin: 0 0 18px;
-  padding: 22px 24px 22px 56px;
+  padding-block: 22px;
+  padding-inline: 56px 24px;
   border: 0;
   border-radius: calc(var(--border-radius, 8px) * 1.5);
   background: var(--control-bg);
@@ -460,7 +472,7 @@ html:not(#x-wsi) .WsiCard {
   &::before {
     content: '“';
     position: absolute;
-    left: 14px;
+    inset-inline-start: 14px;
     top: 4px;
     font-family: Georgia, 'Times New Roman', serif;
     font-size: 64px;
@@ -512,7 +524,7 @@ html:not(#x-wsi) .WsiCard {
   border-radius: calc(var(--border-radius, 8px) * 1.5);
   background: var(--body-bg);
   color: var(--text-color);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   transition: border-color 0.15s, transform 0.1s, background 0.15s, opacity 0.2s;
 
@@ -548,7 +560,7 @@ html:not(#x-wsi) .WsiCard {
 .WsiChoice-key {
   position: absolute;
   top: 5px;
-  right: 8px;
+  inset-inline-end: 8px;
   font-size: 10px;
   font-weight: bold;
   color: var(--muted-color);
@@ -583,7 +595,7 @@ html:not(#x-wsi) .WsiCard {
   white-space: nowrap;
 }
 .WsiChoice-mark {
-  margin-left: auto;
+  margin-inline-start: auto;
   flex-shrink: 0;
   width: 24px;
   height: 24px;
@@ -607,7 +619,7 @@ html:not(#x-wsi) .WsiCard {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  text-align: left;
+  text-align: start;
   margin-bottom: 10px;
 }
 .WsiVerdict-badge {
@@ -755,7 +767,7 @@ html:not(#x-wsi) .WsiVerdict-source {
 .WsiRecap {
   display: grid;
   gap: 10px;
-  text-align: left;
+  text-align: start;
 
   .WsiDone & {
     margin-top: 26px;
@@ -770,13 +782,13 @@ html:not(#x-wsi) .WsiVerdict-source {
   border-radius: calc(var(--border-radius, 8px) * 1.5);
   background: var(--control-bg);
   min-width: 0;
-  border-left: 4px solid transparent;
+  border-inline-start: 4px solid transparent;
 
   &.is-right {
-    border-left-color: @wsi-right;
+    border-inline-start-color: @wsi-right;
   }
   &.is-wrong {
-    border-left-color: @wsi-wrong;
+    border-inline-start-color: @wsi-wrong;
   }
   &.is-withdrawn {
     opacity: 0.6;
@@ -841,7 +853,7 @@ html:not(#x-wsi) .WsiVerdict-source {
   color: var(--muted-color);
 }
 html:not(#x-wsi) .WsiRecapRow-link {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--primary-color);
   font-weight: 600;
 
@@ -960,7 +972,7 @@ html:not(#x-wsi) .WsiBoard-name {
 }
 .WsiBoard-score {
   min-width: 44px;
-  text-align: right;
+  text-align: end;
   font-weight: 800;
   color: var(--text-color);
   font-variant-numeric: tabular-nums;
@@ -996,17 +1008,18 @@ html:not(#x-wsi) .WsiBoard-name {
   }
   .WsiStage {
     padding: 18px 14px;
-    margin-left: -4px;
-    margin-right: -4px;
+    margin-inline-start: -4px;
+    margin-inline-end: -4px;
   }
   .WsiPips--big .WsiPip {
     width: 20px;
   }
   .WsiQuote {
-    padding: 18px 16px 18px 42px;
+    padding-block: 18px;
+    padding-inline: 42px 16px;
 
     &::before {
-      left: 8px;
+      inset-inline-start: 8px;
       font-size: 52px;
     }
     p {
@@ -1033,7 +1046,7 @@ html:not(#x-wsi) .WsiBoard-name {
   .WsiChoice-mark {
     position: absolute;
     top: 6px;
-    left: 6px;
+    inset-inline-start: 6px;
     margin: 0;
     width: 22px;
     height: 22px;
@@ -1050,7 +1063,7 @@ html:not(#x-wsi) .WsiBoard-name {
     height: 34px;
   }
   .WsiRecapRow-link {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
   .WsiBoard-row .WsiPips {
     display: none;
@@ -1066,4 +1079,9 @@ html:not(#x-wsi) .WsiBoard-name {
   .WsiPips--big .WsiPip.is-current {
     animation: none;
   }
+}
+
+// "Read" and "Next" arrows follow the reading direction on right-to-left forums.
+:dir(rtl) :is(.WsiRecapRow-link, .WsiBig) .fa-arrow-right {
+  transform: scaleX(-1);
 }
