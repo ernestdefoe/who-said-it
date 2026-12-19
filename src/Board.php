@@ -4,7 +4,6 @@ namespace ErnestDefoe\WhoSaidIt;
 
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
-use Illuminate\Support\Collection;
 
 /**
  * Everything on the page besides the member's own game: today's and the
@@ -196,5 +195,4 @@ class Board
             'optedOut' => (bool) $player?->opted_out,
         ];
     }
-
 }

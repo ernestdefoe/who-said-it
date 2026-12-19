@@ -185,6 +185,6 @@ final class Excerpt
         $space = mb_strrpos($cut, ' ');
         $cut = $space !== false && $space > $max * 0.6 ? mb_substr($cut, 0, $space) : mb_substr($cut, 0, $max - 1);
 
-        return rtrim($cut, " ,;:-–—").'…';
+        return rtrim($cut, ' ,;:-–—').'…';
     }
 }
